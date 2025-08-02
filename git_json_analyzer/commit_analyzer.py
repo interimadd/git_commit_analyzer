@@ -8,6 +8,7 @@ import json
 import csv
 import os
 import argparse
+import re
 from pathlib import Path
 
 
@@ -32,6 +33,53 @@ def load_commits_json(json_file_path):
         return None
 
 
+def extract_commit_type(commit_message):
+    """
+    コミットメッセージからコミットタイプを抽出する
+    
+    Args:
+        commit_message (str): コミットメッセージ
+        
+    Returns:
+        str: 抽出されたコミットタイプ（見つからない場合は'other'）
+    """
+    if not commit_message:
+        return 'other'
+    
+    # 一般的なコミットタイプのパターン（Conventional Commitsに基づく）
+    commit_types = [
+        'feat', 'feature',
+        'fix', 'bugfix',
+        'docs', 'doc', 'documentation',
+        'style', 'format',
+        'refactor', 'refactoring',
+        'test', 'tests',
+        'chore', 'build', 'ci',
+        'perf', 'performance',
+        'revert',
+        'merge',
+        'initial', 'init'
+    ]
+    
+    # メッセージの最初の部分からコミットタイプを抽出
+    # パターン1: "type:" または "type(" の形式
+    pattern = r'^([a-zA-Z]+)[:(\s]'
+    match = re.match(pattern, commit_message.strip())
+    
+    if match:
+        extracted_type = match.group(1).lower()
+        if extracted_type in commit_types:
+            return extracted_type
+    
+    # パターン2: メッセージに含まれるキーワードから判定
+    message_lower = commit_message.lower()
+    for commit_type in commit_types:
+        if commit_type in message_lower:
+            return commit_type
+    
+    return 'other'
+
+
 def extract_commit_data(commits_data):
     """
     コミットデータから必要な情報を抽出してCSV用のリストを作成
@@ -48,11 +96,13 @@ def extract_commit_data(commits_data):
         return csv_data
     
     for commit in commits_data['commits']:
+        message = commit.get('message', '')
         row = {
             'commit_hash': commit.get('commit_hash', ''),
             'timestamp': commit.get('timestamp', ''),
             'author_name': commit.get('author', {}).get('name', ''),
-            'message': commit.get('message', ''),
+            'commit_type': extract_commit_type(message),
+            'message': message,
             'total_files': commit.get('statistics', {}).get('total_files', 0),
             'total_additions': commit.get('statistics', {}).get('total_additions', 0)
         }
@@ -73,7 +123,7 @@ def write_csv(csv_data, output_file_path):
         print("出力するデータがありません")
         return
     
-    fieldnames = ['commit_hash', 'timestamp', 'author_name', 'message', 'total_files', 'total_additions']
+    fieldnames = ['commit_hash', 'timestamp', 'author_name', 'commit_type', 'message', 'total_files', 'total_additions']
     
     try:
         with open(output_file_path, 'w', newline='', encoding='utf-8') as csvfile:
