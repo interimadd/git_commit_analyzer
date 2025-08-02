@@ -1,0 +1,197 @@
+{
+  "repository_info": {
+    "path": "/home/interimadd/Documents/python/git_commit_analyzer",
+    "analyzed_at": "2025-08-02T23:13:17.422447",
+    "total_commits": 4
+  },
+  "commits": [
+    {
+      "commit_hash": "3b9d1f32406c8a0796b9c9b81b3d2e3a725fd8f4",
+      "timestamp": "2025-08-02 18:29:44 +0900",
+      "author": {
+        "name": "interimadd",
+        "email": "interimadd@gmail.com"
+      },
+      "message": "docs: update README and design documents to reflect new directory structure and script paths",
+      "message_full": [
+        "docs: update README and design documents to reflect new directory structure and script paths",
+        ""
+      ],
+      "statistics": {
+        "total_files": 2,
+        "total_additions": 39,
+        "total_deletions": 37
+      },
+      "files": [
+        {
+          "filename": "README.md",
+          "additions": 24,
+          "deletions": 23,
+          "change_type": "modified"
+        },
+        {
+          "filename": "docs/design.md",
+          "additions": 15,
+          "deletions": 14,
+          "change_type": "modified"
+        }
+      ]
+    },
+    {
+      "commit_hash": "610590931b76fe97dc0b228c70fd5dddde40f637",
+      "timestamp": "2025-08-02 17:47:09 +0900",
+      "author": {
+        "name": "interimadd",
+        "email": "interimadd@gmail.com"
+      },
+      "message": "feat: enhance commit message handling by adding full message support in GitCommitAnalyzer and updating related tests",
+      "message_full": [
+        "Enhance commit message handling by adding full message support in GitCommitAnalyzer and updating related tests",
+        ""
+      ],
+      "statistics": {
+        "total_files": 4,
+        "total_additions": 38,
+        "total_deletions": 3
+      },
+      "files": [
+        {
+          "filename": "src/analyzer.py",
+          "additions": 23,
+          "deletions": 1,
+          "change_type": "modified"
+        },
+        {
+          "filename": "src/models.py",
+          "additions": 4,
+          "deletions": 1,
+          "change_type": "modified"
+        },
+        {
+          "filename": "tests/test_analyzer.py",
+          "additions": 3,
+          "deletions": 1,
+          "change_type": "modified"
+        },
+        {
+          "filename": "tests/test_models.py",
+          "additions": 8,
+          "deletions": 0,
+          "change_type": "added"
+        }
+      ]
+    },
+    {
+      "commit_hash": "520db7034df5e4ec265811f9f90e88e28ef2e12f",
+      "timestamp": "2025-08-02 17:35:34 +0900",
+      "author": {
+        "name": "interimadd",
+        "email": "interimadd@gmail.com"
+      },
+      "message": "feat: initial implementation of Git Commit Analyzer",
+      "message_full": [
+        "Initial implementation of Git Commit Analyzer",
+        "",
+        "- Add complete project structure with src/, tests/, docs/",
+        "- Implement GitCommitAnalyzer class for commit log analysis",
+        "- Add data models (CommitInfo, FileChange, RepositoryInfo, AnalysisResult)",
+        "- Create comprehensive test suite with 60 test cases",
+        "- Add command-line interface with flexible options",
+        "- Support JSON export with structured output format",
+        "- Include detailed documentation and README",
+        ""
+      ],
+      "statistics": {
+        "total_files": 14,
+        "total_additions": 2361,
+        "total_deletions": 0
+      },
+      "files": [
+        {
+          "filename": ".clinerules",
+          "additions": 71,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": ".gitignore",
+          "additions": 4,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "README.md",
+          "additions": 275,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "docs/design.md",
+          "additions": 288,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "main.py",
+          "additions": 218,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "pyproject.toml",
+          "additions": 64,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "src/__init__.py",
+          "additions": 3,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "src/analyzer.py",
+          "additions": 299,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "src/models.py",
+          "additions": 152,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "src/utils.py",
+          "additions": 129,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "tests/__init__.py",
+          "additions": 1,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "tests/test_analyzer.py",
+          "additions": 319,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "tests/test_models.py",
+          "additions": 266,
+          "deletions": 0,
+          "change_type": "added"
+        },
+        {
+          "filename": "tests/test_utils.py",
+          "additions": 272,
+          "deletions": 0,
+          "change_type": "added"
+        }
+      ]
+    }
+  ]
+}
