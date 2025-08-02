@@ -61,32 +61,32 @@ pip install -e ".[dev]"
 
 ```bash
 # 現在のディレクトリのGitリポジトリを解析
-python main.py .
+python git_log_to_json/main.py .
 
 # 指定したリポジトリを解析
-python main.py /path/to/repository
+python git_log_to_json/main.py /path/to/repository
 
 # 出力ファイルを指定
-python main.py /path/to/repository --output analysis_result.json
+python git_log_to_json/main.py /path/to/repository --output analysis_result.json
 ```
 
 ### オプション
 
 ```bash
 # ヘルプを表示
-python main.py --help
+python git_log_to_json/main.py --help
 
 # 最新100件のcommitのみを解析
-python main.py /path/to/repo --limit 100
+python git_log_to_json/main.py /path/to/repo --limit 100
 
 # 日時範囲を指定
-python main.py /path/to/repo --since "2024-01-01" --until "2024-12-31"
+python git_log_to_json/main.py /path/to/repo --since "2024-01-01" --until "2024-12-31"
 
 # 詳細ログを出力
-python main.py /path/to/repo --verbose
+python git_log_to_json/main.py /path/to/repo --verbose
 
 # リポジトリ統計のみを表示（JSON出力なし）
-python main.py /path/to/repo --stats-only
+python git_log_to_json/main.py /path/to/repo --stats-only
 ```
 
 ### コマンドライン引数
@@ -188,19 +188,20 @@ ruff check .
 
 ```
 git_commit_analyzer/
-├── src/                    # メインソースコード
-│   ├── __init__.py
-│   ├── analyzer.py         # GitCommitAnalyzerクラス
-│   ├── models.py           # データモデル
-│   └── utils.py            # ユーティリティ関数
-├── tests/                  # テストコード
-│   ├── __init__.py
-│   ├── test_analyzer.py
-│   ├── test_models.py
-│   └── test_utils.py
+├── git_log_to_json/        # メインアプリケーション
+│   ├── src/                # メインソースコード
+│   │   ├── __init__.py
+│   │   ├── analyzer.py     # GitCommitAnalyzerクラス
+│   │   ├── models.py       # データモデル
+│   │   └── utils.py        # ユーティリティ関数
+│   ├── tests/              # テストコード
+│   │   ├── __init__.py
+│   │   ├── test_analyzer.py
+│   │   ├── test_models.py
+│   │   └── test_utils.py
+│   └── main.py             # エントリーポイント
 ├── docs/                   # ドキュメント
 │   └── design.md           # 設計書
-├── main.py                 # エントリーポイント
 ├── pyproject.toml          # プロジェクト設定
 └── README.md               # このファイル
 ```
@@ -211,7 +212,7 @@ git_commit_analyzer/
 
 ```bash
 # 現在のプロジェクトを解析
-python main.py . --output my_commits.json
+python git_log_to_json/main.py . --output my_commits.json
 
 # 結果の確認
 cat my_commits.json | jq '.repository_info'
@@ -221,7 +222,7 @@ cat my_commits.json | jq '.repository_info'
 
 ```bash
 # 2024年のcommitのみを解析
-python main.py /path/to/repo \
+python git_log_to_json/main.py /path/to/repo \
   --since "2024-01-01" \
   --until "2024-12-31" \
   --output commits_2024.json
@@ -231,7 +232,7 @@ python main.py /path/to/repo \
 
 ```bash
 # 最新10件のcommitを解析
-python main.py /path/to/repo --limit 10 --verbose
+python git_log_to_json/main.py /path/to/repo --limit 10 --verbose
 ```
 
 ## トラブルシューティング
@@ -255,7 +256,7 @@ python main.py /path/to/repo --limit 10 --verbose
 詳細なログを確認するには`--verbose`オプションを使用してください：
 
 ```bash
-python main.py /path/to/repo --verbose
+python git_log_to_json/main.py /path/to/repo --verbose
 ```
 
 ## ライセンス

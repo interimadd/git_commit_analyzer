@@ -188,19 +188,20 @@ classDiagram
 ### 3.1 ディレクトリ構成
 ```
 git_commit_analyzer/
-├── src/
-│   ├── __init__.py
-│   ├── analyzer.py          # GitCommitAnalyzer
-│   ├── models.py            # CommitInfo, FileChange
-│   └── utils.py             # ユーティリティ関数
-├── tests/
-│   ├── __init__.py
-│   ├── test_analyzer.py
-│   ├── test_models.py
-│   └── fixtures/            # テスト用データ
+├── git_log_to_json/         # メインアプリケーション
+│   ├── src/
+│   │   ├── __init__.py
+│   │   ├── analyzer.py      # GitCommitAnalyzer
+│   │   ├── models.py        # CommitInfo, FileChange
+│   │   └── utils.py         # ユーティリティ関数
+│   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── test_analyzer.py
+│   │   ├── test_models.py
+│   │   └── test_utils.py
+│   └── main.py              # エントリーポイント
 ├── docs/
 │   └── design.md
-├── main.py                  # エントリーポイント
 ├── pyproject.toml          # 依存関係管理
 └── README.md
 ```
@@ -230,13 +231,13 @@ git_commit_analyzer/
 ### 3.4 コマンドライン仕様
 ```bash
 # 基本使用法
-python main.py /path/to/repo
+python git_log_to_json/main.py /path/to/repo
 
 # オプション指定
-python main.py /path/to/repo --output commits.json --limit 100 --since "2024-01-01" --until "2024-12-31"
+python git_log_to_json/main.py /path/to/repo --output commits.json --limit 100 --since "2024-01-01" --until "2024-12-31"
 
 # ヘルプ表示
-python main.py --help
+python git_log_to_json/main.py --help
 ```
 
 #### 3.4.1 引数仕様
