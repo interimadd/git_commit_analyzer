@@ -94,7 +94,7 @@ class GitCommitAnalyzer:
         self.logger.info(f"Starting commit analysis for repository: {self.repo_path}")
         
         # Build git log command
-        command = ["log", "--pretty=format:COMMIT:%H|%ai|%an|%ae|%s", "--numstat"]
+        command = ["log", "--pretty=format:COMMIT:%H|%ai|%an|%ae|%s%nMESSAGE_FULL:%B%nEND_MESSAGE", "--numstat"]
         
         if limit:
             command.extend(["-n", str(limit)])
@@ -134,17 +134,37 @@ class GitCommitAnalyzer:
         lines = log_output.split('\n')
         current_commit = None
         current_files = []
+        current_message_full = []
+        in_message_full = False
         
         for line in lines:
             if line.startswith('COMMIT:'):
                 # Save previous commit if exists
                 if current_commit:
                     current_commit.files = current_files
+                    current_commit.message_full = current_message_full
                     commits.append(current_commit)
                 
                 # Parse new commit header
                 current_commit = self._parse_commit_header(line)
                 current_files = []
+                current_message_full = []
+                in_message_full = False
+                
+            elif line.startswith('MESSAGE_FULL:'):
+                # Start collecting full message
+                in_message_full = True
+                message_content = line[13:]  # Remove 'MESSAGE_FULL:' prefix
+                if message_content.strip():
+                    current_message_full.append(message_content)
+                    
+            elif line == 'END_MESSAGE':
+                # End of full message
+                in_message_full = False
+                
+            elif in_message_full:
+                # Collect message lines
+                current_message_full.append(line)
                 
             elif line.strip() and current_commit and '\t' in line:
                 # Parse file change line
@@ -155,6 +175,7 @@ class GitCommitAnalyzer:
         # Don't forget the last commit
         if current_commit:
             current_commit.files = current_files
+            current_commit.message_full = current_message_full
             commits.append(current_commit)
         
         return commits
@@ -182,6 +203,7 @@ class GitCommitAnalyzer:
             author_name=author_name,
             author_email=author_email,
             message=message,
+            message_full=[],  # Will be populated later
             files=[]  # Will be populated later
         )
 

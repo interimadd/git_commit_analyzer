@@ -99,6 +99,7 @@ class TestGitCommitAnalyzer:
         assert commit_info.author_name == "John Doe"
         assert commit_info.author_email == "john@example.com"
         assert commit_info.message == "Test commit message"
+        assert commit_info.message_full == []
         assert commit_info.files == []
 
     @patch('src.analyzer.GitCommitAnalyzer._is_valid_git_repository')
@@ -240,6 +241,7 @@ COMMIT:def456|2024-01-01 11:00:00 +0000|Jane Doe|jane@example.com|Second commit
                 author_name="John Doe",
                 author_email="john@example.com",
                 message="Test commit",
+                message_full=["Test commit", "This is a test commit message"],
                 files=[FileChange("file.py", 10, 5, "modified")]
             )
         ]
@@ -293,7 +295,7 @@ COMMIT:def456|2024-01-01 11:00:00 +0000|Jane Doe|jane@example.com|Second commit
         # Verify git command was called with correct arguments
         expected_command = [
             "log",
-            "--pretty=format:COMMIT:%H|%ai|%an|%ae|%s",
+            "--pretty=format:COMMIT:%H|%ai|%an|%ae|%s%nMESSAGE_FULL:%B%nEND_MESSAGE",
             "--numstat",
             "-n", "10",
             "--since", "2024-01-01",

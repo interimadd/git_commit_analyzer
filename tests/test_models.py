@@ -71,6 +71,7 @@ class TestCommitInfo:
             author_name="John Doe",
             author_email="john@example.com",
             message="Test commit",
+            message_full=["Test commit", "This is a test commit message"],
             files=files
         )
         
@@ -95,6 +96,7 @@ class TestCommitInfo:
             author_name="John Doe",
             author_email="john@example.com",
             message="Test commit",
+            message_full=["Test commit", "This is a test commit message"],
             files=files
         )
         
@@ -114,6 +116,7 @@ class TestCommitInfo:
             author_name="John Doe",
             author_email="john@example.com",
             message="Test commit",
+            message_full=["Test commit", "This is a test commit message"],
             files=files
         )
         
@@ -124,6 +127,7 @@ class TestCommitInfo:
         assert result_dict["author"]["name"] == "John Doe"
         assert result_dict["author"]["email"] == "john@example.com"
         assert result_dict["message"] == "Test commit"
+        assert result_dict["message_full"] == ["Test commit", "This is a test commit message"]
         assert result_dict["statistics"]["total_files"] == 1
         assert result_dict["statistics"]["total_additions"] == 10
         assert result_dict["statistics"]["total_deletions"] == 5
@@ -137,6 +141,7 @@ class TestCommitInfo:
             author_name="John Doe",
             author_email="john@example.com",
             message="Empty commit",
+            message_full=["Empty commit"],
             files=[]
         )
         
@@ -195,6 +200,7 @@ class TestAnalysisResult:
                 author_name="John Doe",
                 author_email="john@example.com",
                 message="First commit",
+                message_full=["First commit", "Initial implementation"],
                 files=[FileChange("file1.py", 10, 0, "added")]
             ),
             CommitInfo(
@@ -203,6 +209,7 @@ class TestAnalysisResult:
                 author_name="Jane Doe",
                 author_email="jane@example.com",
                 message="Second commit",
+                message_full=["Second commit", "Bug fixes and improvements"],
                 files=[FileChange("file2.py", 5, 2, "modified")]
             )
         ]
@@ -230,6 +237,7 @@ class TestAnalysisResult:
                 author_name="John Doe",
                 author_email="john@example.com",
                 message="Test commit",
+                message_full=["Test commit", "This is a test commit message"],
                 files=[FileChange("file1.py", 10, 5, "modified")]
             )
         ]

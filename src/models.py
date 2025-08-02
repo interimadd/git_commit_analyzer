@@ -43,7 +43,8 @@ class CommitInfo:
         timestamp: ISO 8601 formatted timestamp
         author_name: Name of the commit author
         author_email: Email of the commit author
-        message: Commit message
+        message: Commit message (first line only)
+        message_full: Complete commit message as list of lines
         files: List of file changes in this commit
     """
     commit_hash: str
@@ -51,6 +52,7 @@ class CommitInfo:
     author_name: str
     author_email: str
     message: str
+    message_full: List[str]
     files: List[FileChange]
 
     @property
@@ -94,6 +96,7 @@ class CommitInfo:
                 "email": self.author_email
             },
             "message": self.message,
+            "message_full": self.message_full,
             "statistics": {
                 "total_files": self.total_files,
                 "total_additions": self.total_additions,
